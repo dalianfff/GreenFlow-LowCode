@@ -1,5 +1,21 @@
-# Vue 3 + Vite
+# GreenFlow LowCode 绿色流低代码平台
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+基于 Vue3 + Element Plus 开发的可视化拖拽页面编辑器
 
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+## ✨ 功能
+
+- 可视化组件拖拽
+- 组件自由缩放、移动
+- 组件属性配置
+- 支持文本、按钮、输入框、图片、下拉框
+- 完整编辑器操作体验
+
+## 🚀 在线演示
+
+https://dalianfff.github.io/GreenFlow-LowCode/
+
+## 技术栈
+
+- Vue 3
+- Element Plus
+- Vite
