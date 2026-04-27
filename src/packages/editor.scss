@@ -1,0 +1,195 @@
+.editor {
+  width: 100%;
+  height: 100%;
+  &-left,
+  &-right {
+    position: absolute;
+    width: 270px;
+    top: 0;
+    bottom: 0;
+    background-color: #d3dfc8;
+  }
+  &-left {
+    left: 0;
+    &-item {
+      width: 250px;
+      margin: 20px auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #fff;
+      padding: 20px;
+      box-sizing: border-box;
+      cursor: move;
+      user-select: none; //禁止选中内容
+      min-height: 100px;
+      position: relative;
+      &-span {
+        position: absolute;
+        top: 0;
+        left: 0;
+        padding: 4px;
+        background-color: #ddeec6;
+      }
+      // 遮层，不让点击
+      &::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        opacity: 0.2;
+      }
+    }
+  }
+  &-right {
+    right: 0;
+  }
+  &-top {
+    position: absolute;
+    right: 280px;
+    left: 280px;
+    height: 80px;
+    background-color: #dee5b6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    &-button {
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      flex-direction: column;
+      padding: 5px 10px;
+      background-color: #d4f0ba;
+    }
+    &-button:hover {
+      background-color: #c2c9a9;
+    }
+  }
+  &-container {
+    padding: 80px 270px 0;
+    height: 100%;
+    box-sizing: border-box; //不会因为加 padding 而撑大盒子
+    // background-color: #d3a8d5;
+    &-canvas {
+      overflow: scroll;
+      height: 100%;
+      margin: 0 8px;
+      &__content {
+        height: 1000px;
+        margin: 20px auto;
+        background-color: rgb(210, 233, 172, 0.3);
+        position: relative;
+      }
+    }
+  }
+}
+.editor-block {
+  position: absolute;
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
+}
+.editor-block-focus {
+  &::after {
+    border: 2px dashed #91cc4a;
+  }
+}
+.editor-block-preview {
+  &::after {
+    display: none;
+  }
+}
+
+.line-x {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed #242424;
+}
+.line-y {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px dashed #242424;
+}
+
+.dropdown {
+  display: none;
+  position: absolute;
+  background-color: #fff;
+  box-shadow: 2px 2px #ccc;
+  cursor: pointer;
+}
+.dropdown-isShow {
+  display: block;
+  :hover {
+    background-color: #dfe9d9;
+  }
+}
+
+.dropdown-item {
+  line-height: 30px;
+  width: 100px;
+  border-bottom: 1px solid #ccc;
+  text-align: center;
+  user-select: none;
+  cursor: pointer;
+}
+
+.block-resize {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background-color: #86d420;
+  z-index: 100;
+  user-select: none;
+}
+.block-resize-top {
+  top: -2px;
+  left: calc(50% - 4px);
+}
+.block-resize-bottom {
+  bottom: -2px;
+  left: calc(50% - 4px);
+}
+.block-resize-left {
+  left: -2px;
+  top: calc(50% - 4px);
+}
+.block-resize-right {
+  right: -2px;
+  top: calc(50% - 4px);
+}
+.block-resize-top-left {
+  top: -2px;
+  left: -2px;
+}
+.block-resize-top-right {
+  top: -2px;
+  right: -2px;
+}
+.block-resize-bottom-left {
+  bottom: -2px;
+  left: -2px;
+}
+.block-resize-bottom-right {
+  bottom: -2px;
+  right: -2px;
+}
+.el-button,
+.el-input {
+  transform: none !important;
+}
